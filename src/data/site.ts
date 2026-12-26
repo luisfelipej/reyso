@@ -37,6 +37,12 @@ export const contact = {
    * `hours` queda vacío a propósito: los horarios son conversables.
    */
   hours: '', // ej: 'Lunes a viernes 9:00 – 18:30'
+  /**
+   * WhatsApp y correo para las consultas de páginas web. El WhatsApp va en el
+   * mismo formato que `phoneRaw`. Lo que quede vacío usa el contacto principal.
+   */
+  webPhoneRaw: '56977370433',
+  webEmail: 'alvaroalejandroj.03@gmail.com',
   instagram: '', // ej: 'https://instagram.com/reyso.cl'
   facebook: '',
 } as const;
@@ -47,6 +53,17 @@ export function waLink(message?: string): string {
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
+/** Igual que `waLink`, pero para las consultas de páginas web. */
+export function webLink(message: string): string {
+  return `https://wa.me/${contact.webPhoneRaw || contact.phoneRaw}?text=${encodeURIComponent(message)}`;
+}
+
+/** Correo para las consultas de páginas web, con asunto y mensaje ya escritos. */
+export function webMailLink(message: string, subject = 'Quiero una página web'): string {
+  const to = contact.webEmail || contact.email;
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+}
+
 export const telLink = `tel:+${contact.phoneRaw}`;
 export const mailLink = `mailto:${contact.email}`;
 
@@ -54,6 +71,7 @@ export const nav = [
   { href: '/', label: 'Inicio' },
   { href: '/easycarp', label: 'Easycarp' },
   { href: '/torneria', label: 'Tornería' },
+  { href: '/paginas-web', label: 'Páginas web' },
   { href: '/contacto', label: 'Contacto' },
 ] as const;
 
@@ -81,5 +99,12 @@ export const services: readonly Service[] = [
     description:
       'Fabricamos pasadores, bujes, ejes y seguros a medida, con las tolerancias que pide la pieza original.',
     bullets: ['Pasadores y bujes', 'Ejes y seguros', 'Copia desde muestra'],
+  },
+  {
+    href: '/paginas-web',
+    title: 'Páginas web',
+    short: 'Para tu empresa',
+    description: 'Páginas web y landing pages para transportistas, contratistas y talleres.',
+    bullets: ['Landing page', 'Página completa', 'Contacto por WhatsApp'],
   },
 ];

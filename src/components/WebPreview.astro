@@ -1,0 +1,354 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { acentos, leerRubro, nombreEjemplo, sugerencias, urlEjemplo } from '../data/web';
+
+/**
+ * Maqueta de una página web en computador y celular.
+ *
+ * Todo se mide en `cqw`, así la maqueta escala entera con su contenedor.
+ * Los textos se cambian en vivo con `pintarMuestra` (src/scripts/web-preview.ts),
+ * que busca los atributos `data-w`. Las fotos son de licencia libre y se
+ * descargan recién cuando se elige su rubro.
+ */
+interface Props {
+  class?: string;
+  /** A qué se dedica la empresa de la muestra inicial. */
+  hace?: string;
+}
+
+const { class: className = '', hace = sugerencias[0] } = Astro.props;
+
+const archivos = import.meta.glob<{ default: ImageMetadata }>('../assets/img/ejemplos/*.jpg', {
+  eager: true,
+});
+const fotos = Object.fromEntries(
+  await Promise.all(
+    Object.entries(archivos).map(async ([ruta, archivo]) => {
+      const nombre = ruta.split('/').pop()!.replace('.jpg', '');
+      const { src } = await getImage({ src: archivo.default, width: 800, format: 'webp' });
+      return [nombre, src] as const;
+    })
+  )
+);
+
+const muestra = leerRubro(hace);
+const acento = acentos[0]!;
+---
+
+<div
+  data-web-preview
+  data-fotos={JSON.stringify(fotos)}
+  role="img"
+  aria-label="Ejemplo de una página web para una empresa, vista en computador y en celular"
+  class:list={['wp', className]}
+  style={`--acento:${acento.color};--sobre:${acento.on}`}
+>
+  <div class="wp-pc">
+    <div class="wp-bar">
+      <span class="wp-dot"></span><span class="wp-dot"></span><span class="wp-dot"></span>
+      <span class="wp-url" data-w="url">{urlEjemplo(nombreEjemplo)}</span>
+    </div>
+    <div class="wp-site">
+      <div class="wp-fotos" data-w="fotos" data-actual={fotos[muestra.foto]}>
+        <img class="wp-foto" src={fotos[muestra.foto]} alt="" loading="lazy" />
+      </div>
+      <div class="wp-nav">
+        <span class="wp-name" data-w="nombre">{nombreEjemplo}</span>
+        <span class="wp-link">Servicios</span>
+        <span class="wp-link">Trabajos</span>
+        <span class="wp-link">Contacto</span>
+      </div>
+      <div class="wp-hero">
+        <span class="wp-kicker" data-w="kicker">{muestra.kicker}</span>
+        <span class="wp-title" data-w="title">{muestra.title}</span>
+        <span class="wp-lead" data-w="lead">{muestra.lead}</span>
+        <span class="wp-btn"
+          ><Icon name="whatsapp" class="wp-ico" /><span data-w="boton">{muestra.boton}</span></span
+        >
+      </div>
+      <div class="wp-tiles">
+        {muestra.services.map((service) => <span data-w="servicio">{service}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="wp-cel">
+    <div class="wp-cel-site">
+      <div class="wp-cel-foto" data-w="fotos" data-actual={fotos[muestra.foto]}>
+        <img class="wp-foto" src={fotos[muestra.foto]} alt="" loading="lazy" />
+      </div>
+      <span class="wp-name wp-cel-name" data-w="nombre">{nombreEjemplo}</span>
+      <div class="wp-cel-body">
+        <span class="wp-title" data-w="title">{muestra.title}</span>
+        <span class="wp-lead" data-w="lead">{muestra.lead}</span>
+        <span class="wp-btn"
+          ><Icon name="whatsapp" class="wp-ico" /><span data-w="boton">{muestra.boton}</span></span
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .wp {
+    position: relative;
+    container-type: inline-size;
+    padding: 0 5% 7% 0;
+    user-select: none;
+  }
+
+  .wp-pc {
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 2cqw;
+    background: #fff;
+    box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 0.7);
+  }
+
+  .wp-bar {
+    display: flex;
+    gap: 0.9cqw;
+    align-items: center;
+    padding: 1.5cqw 2cqw;
+    background: var(--color-ink-800);
+  }
+
+  .wp-dot {
+    width: 1.4cqw;
+    height: 1.4cqw;
+    border-radius: 50%;
+    background: var(--color-ink-600);
+  }
+
+  .wp-url {
+    flex: 1;
+    margin-left: 1.5cqw;
+    padding: 0.7cqw 1.6cqw;
+    overflow: hidden;
+    font-size: max(1.8cqw, 9px);
+    line-height: 1.3;
+    color: var(--color-ink-200);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 0.8cqw;
+    background: var(--color-ink-950);
+  }
+
+  .wp-site {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 16 / 10.5;
+    color: #fff;
+    background: #10151d;
+  }
+
+  .wp-fotos,
+  .wp-cel-foto {
+    position: absolute;
+    inset: 0;
+  }
+
+  .wp-foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: wp-aparece 0.6s ease both;
+  }
+
+  @keyframes wp-aparece {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .wp-fotos {
+    left: 32%;
+  }
+
+  .wp-fotos::after {
+    position: absolute;
+    inset: 0 0 0 -2px;
+    content: '';
+    background:
+      linear-gradient(to bottom, rgb(16 21 29 / 0.85), transparent 34%),
+      linear-gradient(to right, #10151d 4%, rgb(16 21 29 / 0.35) 55%, rgb(16 21 29 / 0.1));
+  }
+
+  .wp-nav {
+    position: relative;
+    display: flex;
+    gap: 2.6cqw;
+    align-items: center;
+    padding: 2.4cqw 3.4cqw;
+  }
+
+  .wp-name {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: 3cqw;
+    font-weight: 800;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .wp-nav .wp-name {
+    flex: 1;
+  }
+
+  .wp-link {
+    font-size: 1.7cqw;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgb(0 0 0 / 0.6);
+  }
+
+  .wp-hero {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 1.6cqw;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 56%;
+    padding-inline: 3.4cqw;
+  }
+
+  .wp-kicker {
+    padding-left: 1.2cqw;
+    font-size: 1.8cqw;
+    font-weight: 600;
+    line-height: 1.2;
+    border-left: 0.6cqw solid var(--acento);
+  }
+
+  .wp-kicker:empty {
+    display: none;
+  }
+
+  .wp-title {
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-size: 6cqw;
+    font-weight: 700;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .wp-lead {
+    font-size: 1.95cqw;
+    line-height: 1.45;
+    color: #cfd6e1;
+  }
+
+  .wp-btn {
+    display: inline-flex;
+    gap: 0.9cqw;
+    align-items: center;
+    padding: 1.4cqw 2.2cqw;
+    font-size: 1.9cqw;
+    font-weight: 700;
+    color: var(--sobre);
+    border-radius: 0.9cqw;
+    background: var(--acento);
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
+  }
+
+  .wp-ico {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .wp-tiles {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    /* Espacio para el celular, que va encima de esta esquina */
+    padding: 2.2cqw 22cqw 2.2cqw 3.4cqw;
+    color: #16202f;
+    border-top: 0.7cqw solid var(--acento);
+    background: #fff;
+    transition: border-color 0.3s ease;
+  }
+
+  .wp-tiles span {
+    font-family: var(--font-display);
+    font-size: 2.3cqw;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .wp-cel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 23%;
+    padding: 0.9cqw;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 3.4cqw;
+    background: #05080d;
+    box-shadow: 0 2rem 3rem -0.75rem rgb(0 0 0 / 0.8);
+  }
+
+  .wp-cel-site {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 9 / 17.5;
+    overflow: hidden;
+    color: #fff;
+    border-radius: 2.6cqw;
+    background: #10151d;
+  }
+
+  .wp-cel-foto {
+    bottom: 38%;
+  }
+
+  .wp-cel-foto::after {
+    position: absolute;
+    inset: 0 0 -2px;
+    content: '';
+    background: linear-gradient(to top, #10151d 4%, transparent 55%, rgb(16 21 29 / 0.75));
+  }
+
+  .wp-cel-name {
+    position: relative;
+    padding: 1.8cqw 1.6cqw;
+    font-size: 1.9cqw;
+  }
+
+  .wp-cel-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1cqw;
+    margin-top: auto;
+    padding: 1.6cqw;
+  }
+
+  .wp-cel .wp-title {
+    font-size: 3cqw;
+  }
+
+  .wp-cel .wp-lead {
+    font-size: 1.35cqw;
+  }
+
+  .wp-cel .wp-btn {
+    gap: 0.7cqw;
+    justify-content: center;
+    padding-inline: 0.8cqw;
+    font-size: 1.6cqw;
+    white-space: nowrap;
+  }
+</style>

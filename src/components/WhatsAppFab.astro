@@ -3,10 +3,15 @@ import Icon from './Icon.astro';
 import { waLink } from '../data/site';
 
 /** Botón flotante de WhatsApp, presente en todas las páginas. */
+interface Props {
+  href?: string;
+}
+
+const { href = waLink('Hola Reyso, quiero cotizar un trabajo.') } = Astro.props;
 ---
 
 <a
-  href={waLink('Hola Reyso, quiero cotizar un trabajo.')}
+  href={href}
   target="_blank"
   rel="noopener"
   aria-label="Cotizar por WhatsApp"

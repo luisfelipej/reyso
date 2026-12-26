@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import WebPreview from '../components/WebPreview.astro';
 import { services, waLink } from '../data/site';
 
 import heroImg from '../assets/img/easycarp.png';
@@ -308,5 +309,55 @@ const pasos = [
     </div>
   </section>
 
+  <!-- ==================== PÁGINAS WEB ==================== -->
+  <section class="overflow-hidden border-t border-white/8 py-20 lg:py-28">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div class="lg:col-span-5">
+        <SectionHeading title="¿Tu empresa todavía no tiene página?">
+          También hacemos páginas web para transportistas, contratistas y talleres. Esta que estás
+          mirando es nuestra.
+        </SectionHeading>
+        <div data-reveal class="mt-8">
+          <Button href="/paginas-web" variant="secondary" size="lg" icon="arrow-right" iconRight>
+            Ver cómo quedaría la tuya
+          </Button>
+        </div>
+      </div>
+      <div data-reveal class="lg:col-span-7">
+        <WebPreview hace="Transporte de áridos" />
+        <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Ver otros rubros">
+          {
+            ['Transporte de áridos', 'Retiro de escombros', 'Camión aljibe', 'Grúa pluma'].map(
+              (idea, i) => (
+                <button
+                  type="button"
+                  data-idea={idea}
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  class="min-h-11 cursor-pointer rounded-lg bg-white/8 px-4 text-sm font-semibold text-ink-200 transition-colors hover:bg-white/15 hover:text-white aria-pressed:bg-white aria-pressed:text-ink-950"
+                >
+                  {idea}
+                </button>
+              )
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
   <ContactCTA />
 </Layout>
+
+<script>
+  import { pintarMuestra } from '../scripts/web-preview';
+
+  const preview = document.querySelector<HTMLElement>('[data-web-preview]');
+  const ideas = document.querySelectorAll<HTMLButtonElement>('[data-idea]');
+
+  ideas.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      ideas.forEach((otro) => otro.setAttribute('aria-pressed', String(otro === boton)));
+      if (preview) pintarMuestra(preview, { hace: boton.dataset.idea });
+    });
+  });
+</script>
