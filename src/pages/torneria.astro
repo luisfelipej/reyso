@@ -1,30 +1,74 @@
 ---
+import { getImage } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Gallery from '../components/Gallery.astro';
 import ContactCTA from '../components/ContactCTA.astro';
+import Lightbox from '../components/Lightbox.astro';
+import LoopVideo from '../components/LoopVideo.astro';
+import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import { torneriaGallery } from '../data/galleries';
+import { waLink } from '../data/site';
+
+import posterTorneado from '../assets/img/torno-hero-torneado-poster.jpg';
+import posterPerforado from '../assets/img/torno-hero-perforado-poster.jpg';
+import posterChavetero from '../assets/img/torno-hero-chavetero-poster.jpg';
+
+const waPieza = 'Hola Reyso, necesito fabricar una pieza en torno.';
+
+/* Las tres tomas de la portada. `src` es el bucle corto y `full` la versión
+   larga, que se abre en el visor. Los videos van solo acá: más abajo, fotos. */
+const tomas = await Promise.all(
+  [
+    {
+      name: 'Torneado',
+      src: '/images/torno-hero-torneado.mp4',
+      full: '/images/torno-video-torneado.mp4',
+      poster: posterTorneado,
+      label: 'Plato del torno girando con una barra de acero montada',
+      desc: 'La barra gira entre plato y contrapunto hasta llegar a la medida de la pieza.',
+    },
+    {
+      name: 'Perforado',
+      src: '/images/torno-hero-perforado.mp4',
+      full: '/images/torno-video-perforado.mp4',
+      poster: posterPerforado,
+      label: 'Broca entrando en un eje de acero bajo un chorro de refrigerante',
+      desc: 'El tornero dirige el refrigerante justo donde entra la broca, para que no se recaliente.',
+    },
+    {
+      name: 'Chaveteros',
+      src: '/images/torno-hero-chavetero.mp4',
+      full: '/images/torno-video-chavetero.mp4',
+      poster: posterChavetero,
+      label: 'Fresa abriendo una ranura en un eje, con el refrigerante cayendo',
+      desc: 'La ranura para la chaveta, la que impide que el eje patine dentro de la pieza.',
+    },
+  ].map(async (toma) => ({
+    ...toma,
+    still: (await getImage({ src: toma.poster, width: 540, format: 'webp' })).src,
+  }))
+);
 
 const trabajos = [
   {
-    icon: 'settings' as const,
     title: 'Pasadores y bujes',
     text: 'El juego que más se desgasta en el equipo, fabricado con la medida original.',
   },
   {
-    icon: 'tool' as const,
     title: 'Ejes y seguros',
     text: 'Torneado de ejes, casquillos y seguros a partir de la pieza o del plano.',
   },
   {
-    icon: 'bolt' as const,
+    title: 'Perforados y chaveteros',
+    text: 'Perforaciones y ranuras para chaveta, hechas directo sobre el eje.',
+  },
+  {
     title: 'Copia desde muestra',
     text: 'Si la pieza ya no se fabrica, la reproducimos tomando las medidas de la tuya.',
   },
   {
-    icon: 'circle-check' as const,
     title: 'Ajuste y rectificado',
     text: 'Recuperamos piezas gastadas cuando reemplazarlas completas no tiene sentido.',
   },
@@ -33,54 +77,320 @@ const trabajos = [
 
 <Layout
   title="Tornería — Piezas a medida"
-  description="Tornería en Reyso: pasadores, bujes, ejes y seguros fabricados a medida a partir de la pieza original o del plano."
+  description="Tornería en Reyso: pasadores, bujes, ejes y seguros fabricados a medida a partir de la pieza original o del plano. Torneado, perforado y chaveteros."
 >
-  <PageHero eyebrow="Piezas a medida" title="Tornería" crumb="Tornería">
-    Fabricamos la pieza que no se consigue. Trabajamos a partir de tu muestra o de un plano, con la
-    tolerancia que el conjunto necesita.
-  </PageHero>
+  <!-- ==================== PORTADA ==================== -->
+  <section class="hero relative overflow-hidden border-b border-white/8 bg-ink-900">
+    <div class="grid-texture absolute inset-0 opacity-60" aria-hidden="true"></div>
 
-  <!-- ==================== QUÉ HACEMOS ==================== -->
-  <section class="py-20 lg:py-24">
-    <div class="container-page">
-      <SectionHeading eyebrow="Trabajos habituales" title="Qué sale del torno">
-        No fabricamos en serie: cada pieza se hace para el equipo que la necesita.
-      </SectionHeading>
+    <div class="hero-copy container-page relative z-10">
+      <div class="hero-text">
+        <nav aria-label="Ruta" class="flex items-center gap-2 text-xs text-ink-300">
+          <a href="/" class="transition-colors hover:text-brand-400">Inicio</a>
+          <Icon name="chevron-right" class="size-3.5" />
+          <span class="text-white">Tornería</span>
+        </nav>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          trabajos.map((item, i) => (
-            <div
-              data-reveal
-              style={`--reveal-delay:${i * 80}ms`}
-              class="flex flex-col gap-4 rounded-2xl border border-white/8 bg-ink-900/60 p-6 transition-colors duration-300 hover:border-brand-400/30"
-            >
-              <span class="flex size-12 items-center justify-center rounded-xl bg-brand-400/12 text-brand-400">
-                <Icon name={item.icon} class="size-6" />
-              </span>
-              <h3 class="text-xl uppercase">{item.title}</h3>
-              <p class="text-sm leading-relaxed text-ink-400">{item.text}</p>
-            </div>
-          ))
-        }
+        <h1 data-reveal class="mt-7 text-5xl uppercase sm:text-6xl xl:text-7xl">
+          ¿No encuentras la pieza?
+          <span class="block text-brand-400 italic">La torneamos.</span>
+        </h1>
+
+        <p
+          data-reveal
+          style="--reveal-delay:80ms"
+          class="mt-6 text-lg leading-relaxed text-ink-300"
+        >
+          Tornería a medida para camiones. Trabajamos a partir de tu muestra o de un plano, con la
+          tolerancia que el conjunto necesita.
+        </p>
+
+        <div
+          data-reveal
+          style="--reveal-delay:160ms"
+          class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
+        >
+          <Button href={waLink(waPieza)} size="lg" icon="whatsapp" external>
+            Mandar foto de la pieza
+          </Button>
+          <button
+            type="button"
+            data-loop-toggle
+            hidden
+            class="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-ink-300 underline decoration-ink-600 underline-offset-4 transition-colors hover:text-white"
+          >
+            <span data-loop-text>Pausar videos</span>
+          </button>
+        </div>
       </div>
     </div>
+
+    <div class="reel" data-gallery="torno">
+      {
+        tomas.map((toma, i) => (
+          <button
+            type="button"
+            class="panel"
+            style={`--i:${i}`}
+            data-open={i}
+            data-kind="video"
+            data-full={toma.full}
+            data-poster={toma.still}
+            data-title={toma.name}
+            data-desc={toma.desc}
+          >
+            <span class="panel-in">
+              <span class="panel-video">
+                <LoopVideo
+                  src={toma.src}
+                  poster={toma.poster}
+                  label={toma.label}
+                  class="size-full object-cover object-[35%_22%]"
+                />
+              </span>
+              <span class="panel-shade" />
+              <span class="panel-name">
+                {toma.name}
+                <span class="panel-play">
+                  <Icon name="play" class="size-3.5" />
+                  Ver video
+                </span>
+              </span>
+            </span>
+          </button>
+        ))
+      }
+    </div>
+    <Lightbox uid="torno" />
   </section>
 
-  <!-- ==================== GALERÍA ==================== -->
-  <section class="border-t border-white/8 bg-ink-900/40 py-20 lg:py-24">
+  <!-- ==================== QUÉ SALE DEL TORNO ==================== -->
+  <section class="py-20 lg:py-28">
     <div class="container-page">
-      <SectionHeading eyebrow="Galería" title="Ejemplos de trabajos">
-        Incluye un video del torno en funcionamiento. Haz clic para verlo en grande.
-      </SectionHeading>
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <SectionHeading title="Qué sale del torno">
+            No fabricamos en serie: cada pieza se hace para el equipo que la necesita.
+          </SectionHeading>
+        </div>
 
-      <Gallery items={torneriaGallery} class="mt-12" />
+        <dl class="border-t border-white/10 lg:col-span-7">
+          {
+            trabajos.map((item, i) => (
+              <div
+                data-reveal
+                style={`--reveal-delay:${i * 60}ms`}
+                class="grid gap-2 border-b border-white/10 py-6 sm:grid-cols-2 sm:gap-8"
+              >
+                <dt class="font-display text-2xl leading-tight font-bold text-white uppercase">
+                  {item.title}
+                </dt>
+                <dd class="leading-relaxed text-ink-300">{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <Gallery items={torneriaGallery} class="mt-14 lg:mt-20" />
     </div>
   </section>
 
   <ContactCTA
     title="¿Necesitas una pieza?"
     text="Mándanos una foto de la pieza con una medida de referencia y te decimos si podemos fabricarla."
-    waMessage="Hola Reyso, necesito fabricar una pieza en torno."
+    waMessage={waPieza}
   />
 </Layout>
+
+<style>
+  /* --------------------------------------------------------------------------
+     Portada: tres tomas verticales cortadas con la misma inclinación de la
+     itálica del logo. --s es cuánto se desplaza el corte de arriba a abajo.
+     -------------------------------------------------------------------------- */
+  .hero {
+    --s: 2.25rem;
+    --gap: 6px;
+  }
+
+  .hero-copy {
+    padding-block: 2.5rem 2.75rem;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    max-width: 34rem;
+    pointer-events: auto;
+  }
+
+  .reel {
+    position: relative;
+    display: flex;
+    height: 21rem;
+    margin-right: calc(var(--s) * -1);
+    margin-left: calc(var(--s) * -1);
+  }
+
+  .panel {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    text-align: left;
+    cursor: pointer;
+    clip-path: polygon(var(--s) 0, 100% 0, calc(100% - var(--s)) 100%, 0 100%);
+    transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .panel + .panel {
+    margin-left: calc(var(--s) * -1 + var(--gap));
+  }
+
+  .panel-in {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: var(--color-ink-800);
+  }
+
+  .panel-video {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* El borde de la pantalla tapa una parte de la última toma: se le da más
+     ancho y el video se encuadra solo en lo que se alcanza a ver. */
+  .panel:last-child {
+    flex-grow: 1.15;
+  }
+
+  /* En móvil el corte deja poco espacio abajo para el nombre de la primera toma */
+  .panel:first-child {
+    flex-grow: 1.2;
+  }
+
+  .panel:last-child .panel-video {
+    right: var(--s);
+  }
+
+  .panel-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(11 19 32 / 0.85), transparent 45%);
+  }
+
+  .panel-name {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  .panel-play {
+    display: flex;
+    gap: 0.375rem;
+    align-items: center;
+    margin-top: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-style: normal;
+    text-transform: none;
+  }
+
+  /* En móvil el primer corte empieza fuera de la pantalla */
+  .panel:first-child .panel-name {
+    left: calc(var(--s) + 0.75rem);
+  }
+
+  .panel:focus-visible {
+    outline: none;
+  }
+
+  .panel:focus-visible .panel-name {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+  }
+
+  @media (min-width: 640px) {
+    .reel {
+      height: 30rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      --s: 9rem;
+      --gap: 10px;
+      min-height: min(46rem, calc(100svh - 5rem));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding-block: 4rem;
+    }
+
+    .hero-text {
+      max-width: min(32rem, 39vw);
+    }
+
+    .reel {
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      height: auto;
+      margin-left: 0;
+      /* El último corte se sale por la derecha para llegar al borde */
+      margin-right: calc(var(--s) * -1);
+      width: calc(54vw + var(--s));
+    }
+
+    .panel:first-child {
+      flex-grow: 1;
+    }
+
+    .panel:last-child {
+      flex-grow: 1.3;
+    }
+
+    .panel-name,
+    .panel:first-child .panel-name {
+      /* Por encima del botón flotante de WhatsApp */
+      bottom: 5.75rem;
+      left: 3rem;
+      font-size: 1.875rem;
+    }
+  }
+
+  @media (hover: hover) and (min-width: 1024px) {
+    .panel:is(:hover, :focus-visible):nth-child(n) {
+      flex-grow: 1.55;
+    }
+  }
+
+  /* Entrada: los cortes llegan alternando desde arriba y desde abajo */
+  @media (prefers-reduced-motion: no-preference) {
+    .panel-in {
+      animation: corte 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-delay: calc(var(--i) * 110ms);
+    }
+
+    .panel:nth-child(even) .panel-in {
+      --from: 101%;
+    }
+  }
+
+  @keyframes corte {
+    from {
+      transform: translateY(var(--from, -101%));
+    }
+  }
+</style>
