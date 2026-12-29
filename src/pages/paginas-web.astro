@@ -1,0 +1,346 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WebPreview from '../components/WebPreview.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import { contact, webLink, webMailLink } from '../data/site';
+import { acentos, sugerencias } from '../data/web';
+
+const waWeb = 'Hola, quiero hacer la página web de mi empresa. ¿Qué necesitan para partir?';
+
+const opciones = [
+  {
+    title: 'Landing page',
+    text: 'Una sola página con un objetivo: que te escriban. Sirve si arriendas un camión, ofreces un servicio puntual o vas a pagar publicidad.',
+    items: [
+      'Tu servicio explicado con fotos',
+      'Botón de WhatsApp con el mensaje ya escrito',
+      'Todo a la vista, sin navegar',
+    ],
+    cta: 'Quiero una landing',
+    message:
+      'Hola, quiero promocionar algo puntual y creo que me sirve una landing page. ¿Me ayudan a armarla?',
+  },
+  {
+    title: 'Página completa',
+    text: 'Varias secciones, como esta. Sirve si tienes más de un servicio y quieres mostrar tus camiones, tu equipo y tus trabajos.',
+    items: [
+      'Una página para cada servicio',
+      'Galería con fotos y videos',
+      'Contacto, mapa y formulario',
+    ],
+    cta: 'Quiero una página completa',
+    message:
+      'Hola, mi empresa hace varias cosas y quiero una página completa para mostrarlas. ¿Por dónde partimos?',
+  },
+];
+
+/* Solo cosas que se pueden comprobar en este mismo sitio. */
+const pruebas = [
+  {
+    title: 'WhatsApp con el mensaje listo',
+    text: 'Cada botón abre la conversación con el pedido ya escrito. El cliente solo aprieta enviar.',
+  },
+  {
+    title: 'Hecha para el celular',
+    text: 'Ábrela en tu teléfono: los textos, las fotos y los botones se acomodan a la pantalla.',
+  },
+  {
+    title: 'Fotos y videos de tu trabajo',
+    text: 'Grabados con un celular normal. Nosotros elegimos las mejores partes y las dejamos livianas.',
+  },
+  {
+    title: 'Preparada para Google',
+    text: 'Título, descripción, dirección y mapa del sitio en el formato que leen los buscadores.',
+  },
+];
+---
+
+<Layout
+  title="Páginas web para camiones y obra"
+  description="Hacemos páginas web y landing pages para transportistas, contratistas y talleres. Escribe a qué te dedicas y mira cómo se vería la tuya."
+  fabHref={webLink(waWeb)}
+>
+  <!-- ==================== PROBADOR ==================== -->
+  <section class="relative overflow-hidden border-b border-white/8 bg-ink-900">
+    <div class="grid-texture absolute inset-0 opacity-60" aria-hidden="true"></div>
+
+    <div
+      class="container-page relative grid gap-y-10 py-12 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-8 lg:py-20"
+    >
+      <div class="lg:col-span-5">
+        <nav aria-label="Ruta" class="flex items-center gap-2 text-xs text-ink-300">
+          <a href="/" class="transition-colors hover:text-brand-400">Inicio</a>
+          <Icon name="chevron-right" class="size-3.5" />
+          <span class="text-white">Páginas web</span>
+        </nav>
+
+        <h1 data-reveal class="mt-7 text-5xl uppercase sm:text-6xl">
+          ¿Te gustó esta página?
+          <span class="block text-brand-400 italic">Hacemos la tuya.</span>
+        </h1>
+
+        <p
+          data-reveal
+          style="--reveal-delay:80ms"
+          class="mt-6 text-lg leading-relaxed text-ink-300"
+        >
+          Hacemos páginas web y landing pages para transportistas, contratistas y talleres. Escribe
+          a qué te dedicas y mira cómo se vería la tuya.
+        </p>
+      </div>
+
+      <!-- En el celular va antes del formulario, para ver el cambio al escribir -->
+      <div class="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <WebPreview />
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href={webLink(waWeb)} size="lg" icon="whatsapp" external class="web-cta">
+            Quiero una así
+          </Button>
+          <a
+            href={webMailLink(waWeb)}
+            class="web-mail inline-flex min-h-11 items-center gap-2 font-semibold text-ink-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+          >
+            <Icon name="mail" class="size-4" />
+            Pedirla por correo
+          </a>
+          <p class="w-full text-sm text-ink-300">Es un ejemplo. La tuya se diseña con tus fotos.</p>
+        </div>
+      </div>
+
+      <form
+        id="web-demo"
+        class="flex flex-col gap-6 lg:col-span-5 lg:col-start-1"
+        autocomplete="off"
+      >
+        <div class="flex flex-col gap-2">
+          <label for="empresa" class="text-sm font-semibold text-ink-200">
+            Nombre de tu empresa
+          </label>
+          <input
+            id="empresa"
+            name="empresa"
+            type="text"
+            maxlength="28"
+            placeholder="Tu Empresa"
+            class="rounded-xl border border-white/15 bg-ink-950 px-4 py-3.5 text-lg text-white placeholder:text-ink-400 focus:border-brand-400 focus:outline-none"
+          />
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="hace" class="text-sm font-semibold text-ink-200">¿A qué te dedicas?</label>
+          <input
+            id="hace"
+            name="hace"
+            type="text"
+            maxlength="40"
+            enterkeyhint="done"
+            placeholder="Ej: retiro de tierra en obras"
+            class="rounded-xl border border-white/15 bg-ink-950 px-4 py-3.5 text-lg text-white placeholder:text-base placeholder:text-ink-400 focus:border-brand-400 focus:outline-none"
+          />
+          <div class="mt-1 flex flex-wrap gap-2" role="group" aria-label="Ideas para probar">
+            {
+              sugerencias.map((idea) => (
+                <button
+                  type="button"
+                  data-idea={idea}
+                  class="min-h-9 cursor-pointer rounded-lg bg-white/8 px-3 text-sm font-medium text-ink-200 transition-colors hover:bg-white/15 hover:text-white"
+                >
+                  {idea}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="text-sm font-semibold text-ink-200">Color</legend>
+          <div class="mt-2 flex gap-3">
+            {
+              acentos.map((acento, i) => (
+                <label
+                  class="size-11 cursor-pointer rounded-full border-4 border-ink-900 ring-2 ring-white/15 transition-shadow hover:ring-white/40 has-checked:ring-white has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-brand-400"
+                  style={`background-color:${acento.color}`}
+                >
+                  <input
+                    type="radio"
+                    name="color"
+                    value={acento.id}
+                    checked={i === 0}
+                    class="sr-only"
+                  />
+                  <span class="sr-only">{acento.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== OPCIONES ==================== -->
+  <section class="py-20 lg:py-28">
+    <div class="container-page">
+      <SectionHeading title="Landing o página completa" />
+
+      <div class="mt-12 grid gap-px overflow-hidden rounded-3xl bg-white/10 lg:grid-cols-2">
+        {
+          opciones.map((opcion) => (
+            <div class="flex flex-col items-start gap-6 bg-ink-900 p-7 sm:p-10 lg:p-12">
+              <h3 class="text-4xl uppercase italic sm:text-5xl">{opcion.title}</h3>
+              <p class="text-lg leading-relaxed text-ink-300">{opcion.text}</p>
+              <ul class="flex flex-col gap-3 text-ink-200">
+                {opcion.items.map((item) => (
+                  <li class="flex items-start gap-3">
+                    <Icon name="check" class="mt-0.5 size-5 shrink-0 text-brand-400" stroke={2.5} />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Button
+                href={webLink(opcion.message)}
+                variant="secondary"
+                icon="whatsapp"
+                external
+                class="mt-auto"
+              >
+                {opcion.cta}
+              </Button>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRUEBAS ==================== -->
+  <section class="border-t border-white/8 bg-ink-900 py-20 lg:py-28">
+    <div class="container-page grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <SectionHeading title="La muestra es esta página">
+          Todo esto ya funciona en el sitio que estás mirando. Puedes probarlo ahora mismo.
+        </SectionHeading>
+        <div data-reveal class="mt-8">
+          <Button href="/torneria" variant="secondary" icon="arrow-right" iconRight>
+            Ver los videos en Tornería
+          </Button>
+        </div>
+      </div>
+
+      <dl class="border-t border-white/10 lg:col-span-7">
+        {
+          pruebas.map((prueba, i) => (
+            <div
+              data-reveal
+              style={`--reveal-delay:${i * 60}ms`}
+              class="grid gap-2 border-b border-white/10 py-6 sm:grid-cols-2 sm:gap-8"
+            >
+              <dt class="font-display text-2xl leading-tight font-bold text-white uppercase">
+                {prueba.title}
+              </dt>
+              <dd class="leading-relaxed text-ink-300">{prueba.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <!-- ==================== CIERRE ==================== -->
+  <section class="border-t border-white/8 py-20 lg:py-28">
+    <div
+      class="container-page flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between"
+    >
+      <SectionHeading title="Cuéntanos qué hace tu empresa">
+        Con el nombre, a qué te dedicas y un par de fotos ya podemos ver qué te conviene y
+        cotizarte.
+      </SectionHeading>
+      <div class="flex shrink-0 flex-col items-start gap-4">
+        <Button href={webLink(waWeb)} size="lg" icon="whatsapp" external>
+          Escribir por WhatsApp
+        </Button>
+        <!-- El correo va a la vista: sirve aunque el equipo no tenga programa de correo -->
+        <a
+          href={webMailLink(waWeb)}
+          class="inline-flex min-h-11 items-center gap-2 text-ink-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+        >
+          <Icon name="mail" class="size-4 shrink-0" />
+          {contact.webEmail || contact.email}
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { webLink, webMailLink } from '../data/site';
+  import { acentos, mensajeMuestra } from '../data/web';
+  import { pintarMuestra } from '../scripts/web-preview';
+
+  const form = document.querySelector<HTMLFormElement>('#web-demo');
+  const preview = document.querySelector<HTMLElement>('[data-web-preview]');
+  const cta = document.querySelector<HTMLAnchorElement>('.web-cta');
+  const correo = document.querySelector<HTMLAnchorElement>('.web-mail');
+  const hace = document.querySelector<HTMLInputElement>('#hace');
+
+  if (form && preview && hace && cta && correo) {
+    const inicial = { wsp: cta.href, correo: correo.href };
+    let espera = 0;
+
+    const update = () => {
+      const data = new FormData(form);
+      const nombre = String(data.get('empresa') ?? '').trim();
+      const texto = hace.value.trim();
+      const acento = acentos.find((a) => a.id === data.get('color')) ?? acentos[0]!;
+      const eligioColor = acento !== acentos[0];
+
+      pintarMuestra(preview, { nombre, hace: texto, acento });
+
+      if (!nombre && !texto && !eligioColor) {
+        cta.href = inicial.wsp;
+        correo.href = inicial.correo;
+        return;
+      }
+
+      const mensaje = mensajeMuestra({
+        nombre,
+        hace: texto,
+        color: eligioColor ? acento.label : '',
+      });
+      cta.href = webLink(mensaje);
+      correo.href = webMailLink(mensaje, nombre ? `Página web para ${nombre}` : undefined);
+    };
+
+    form.addEventListener('input', () => {
+      // Espera a que termine la palabra, para no ir cambiando de foto letra a letra.
+      window.clearTimeout(espera);
+      espera = window.setTimeout(update, 220);
+    });
+    form.addEventListener('submit', (event) => event.preventDefault());
+
+    // En el celular la muestra queda más arriba que el formulario: se vuelve a ella.
+    const mostrar = () => {
+      if (window.matchMedia('(min-width: 1024px)').matches) return;
+      const calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      preview.scrollIntoView({ behavior: calma ? 'auto' : 'smooth', block: 'center' });
+    };
+
+    form.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || !(event.target instanceof HTMLInputElement)) return;
+      event.target.blur();
+      update();
+      mostrar();
+    });
+    form.querySelectorAll<HTMLButtonElement>('[data-idea]').forEach((boton) => {
+      boton.addEventListener('click', () => {
+        hace.value = boton.dataset.idea ?? '';
+        update();
+        mostrar();
+      });
+    });
+    // El navegador puede recordar lo escrito al volver atrás.
+    update();
+  }
+</script>

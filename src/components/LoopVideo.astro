@@ -1,0 +1,88 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+/**
+ * Video corto de ambiente: sin sonido, en bucle y sin controles.
+ *
+ * Solo se descarga y se reproduce mientras está en pantalla. Si la persona
+ * pidió menos movimiento o ahorro de datos, queda la foto fija. Cualquier
+ * botón con `data-loop-toggle` en la página pausa o reanuda todos a la vez.
+ */
+interface Props {
+  /** Ruta dentro de public/. */
+  src: string;
+  poster: ImageMetadata;
+  /** Qué se ve en el video, para lectores de pantalla. */
+  label: string;
+  class?: string;
+}
+
+const { src, poster, label, class: className = '' } = Astro.props;
+const still = await getImage({ src: poster, width: 540, format: 'webp' });
+---
+
+<video
+  data-loop-video
+  class={className}
+  src={src}
+  poster={still.src}
+  aria-label={label}
+  width="540"
+  height="960"
+  muted
+  loop
+  playsinline
+  disablepictureinpicture
+  preload="none"></video>
+
+<script>
+  type NavigatorWithConnection = Navigator & { connection?: { saveData?: boolean } };
+
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-loop-video]');
+  const toggles = document.querySelectorAll<HTMLButtonElement>('[data-loop-toggle]');
+  const visible = new Set<HTMLVideoElement>();
+
+  let playing =
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+    !(navigator as NavigatorWithConnection).connection?.saveData;
+
+  const sync = () => {
+    videos.forEach((video) => {
+      if (playing && visible.has(video)) {
+        video.muted = true;
+        // Si el navegador bloquea la reproducción, queda la foto fija.
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+    toggles.forEach((toggle) => {
+      toggle.dataset.playing = String(playing);
+      const text = toggle.querySelector('[data-loop-text]');
+      if (text) text.textContent = playing ? 'Pausar videos' : 'Reproducir videos';
+    });
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) visible.add(video);
+        else visible.delete(video);
+      });
+      sync();
+    },
+    { rootMargin: '120px 0px' }
+  );
+  videos.forEach((video) => observer.observe(video));
+
+  toggles.forEach((toggle) => {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      sync();
+    });
+  });
+  sync();
+</script>

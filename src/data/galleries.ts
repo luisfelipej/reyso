@@ -9,7 +9,6 @@ import vistaeasycarp from '../assets/img/vistaeasycarp.jpg';
 import pasador from '../assets/img/pasador.jpg';
 import pasador2 from '../assets/img/pasador2.jpg';
 import torneria from '../assets/img/torneria.png';
-import videoPoster from '../assets/img/videotorno-poster.jpg';
 
 export type MediaItem =
   | {
@@ -83,13 +82,6 @@ export const torneriaGallery: readonly MediaItem[] = [
     title: 'Torneado en plato',
     desc: 'Pieza montada en plato de tres mordazas.',
     alt: 'Pieza metálica montada en el plato de tres mordazas de un torno',
-  },
-  {
-    type: 'video',
-    src: '/images/videotorno.mp4',
-    poster: videoPoster,
-    title: 'El torno en acción',
-    desc: 'Desbaste de un pasador, de la barra en bruto a la medida final.',
   },
   {
     type: 'image',

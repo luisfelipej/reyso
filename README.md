@@ -28,6 +28,7 @@ src/
 ├── data/
 │   ├── site.ts        Teléfono, correo, dirección, navegación y servicios.
 │   ├── galleries.ts   Contenido de las tres galerías.
+│   ├── web.ts         Rubros, frases y colores de la muestra en "Páginas web".
 │   └── icons.ts       Trazados SVG de los iconos.
 ├── layouts/
 │   └── Layout.astro   HTML base, SEO, Open Graph y datos estructurados.
@@ -48,6 +49,9 @@ Hay campos que quedaron vacíos a propósito porque todavía no están confirmad
 (`addressStreet`, `addressCity`, `hours`, `instagram`, `mapsUrl`). Mientras
 estén vacíos, esos bloques simplemente no se muestran. Al rellenarlos aparecen
 solos.
+
+Las consultas de páginas web llegan a un WhatsApp y un correo propios
+(`webPhoneRaw` y `webEmail`). Si alguno queda vacío, se usa el principal.
 
 **2. Tailwind 4 no usa `tailwind.config.js`.**
 La configuración es CSS-first: los colores, tipografías y utilidades propias

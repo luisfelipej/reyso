@@ -237,7 +237,17 @@ const canales = [
     </div>
   </section>
 
-  <script is:inline define:vars={{ phoneRaw: contact.phoneRaw, email: contact.email }}>
+  <script
+    is:inline
+    define:vars={{
+      principal: { phone: contact.phoneRaw, email: contact.email },
+      web: {
+        phone: contact.webPhoneRaw || contact.phoneRaw,
+        email: contact.webEmail || contact.email,
+      },
+      servicioWeb: services.find((s) => s.href === '/paginas-web')?.title,
+    }}
+  >
     (() => {
       const form = document.getElementById('form-contacto');
       if (!form) return;
@@ -268,7 +278,10 @@ const canales = [
           mensaje,
         ].filter((line) => line !== '');
 
-        return { texto: lines.join('\n'), servicio, nombre };
+        // Las consultas de páginas web tienen su propio WhatsApp y correo.
+        const destino = servicio === servicioWeb ? web : principal;
+
+        return { texto: lines.join('\n'), servicio, nombre, destino };
       };
 
       form.addEventListener('submit', (event) => {
@@ -276,7 +289,7 @@ const canales = [
         const result = read();
         if (!result) return;
         window.open(
-          `https://wa.me/${phoneRaw}?text=${encodeURIComponent(result.texto)}`,
+          `https://wa.me/${result.destino.phone}?text=${encodeURIComponent(result.texto)}`,
           '_blank',
           'noopener'
         );
@@ -286,7 +299,7 @@ const canales = [
         const result = read();
         if (!result) return;
         const asunto = `Consulta ${result.servicio || 'web'} — ${result.nombre}`;
-        window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+        window.location.href = `mailto:${result.destino.email}?subject=${encodeURIComponent(
           asunto
         )}&body=${encodeURIComponent(result.texto)}`;
       });

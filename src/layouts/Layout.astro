@@ -14,9 +14,17 @@ interface Props {
   ogImage?: string;
   /** Marca la página como no indexable (por ejemplo, el 404). */
   noindex?: boolean;
+  /** Enlace del botón flotante, si la página necesita otro mensaje. */
+  fabHref?: string;
 }
 
-const { title, description = site.description, ogImage = '/og.jpg', noindex = false } = Astro.props;
+const {
+  title,
+  description = site.description,
+  ogImage = '/og.jpg',
+  noindex = false,
+  fabHref,
+} = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, site.url).href.replace(/(.+)\/$/, '$1');
 const ogImageUrl = new URL(ogImage, site.url).href;
@@ -111,7 +119,7 @@ if (socials.length) structuredData.sameAs = socials;
     </main>
 
     <Footer />
-    <WhatsAppFab />
+    <WhatsAppFab href={fabHref} />
 
     <script>
       // Aparición progresiva de las secciones al hacer scroll.
