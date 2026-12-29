@@ -18,7 +18,8 @@ import posterChavetero from '../assets/img/torno-hero-chavetero-poster.jpg';
 const waPieza = 'Hola Reyso, necesito fabricar una pieza en torno.';
 
 /* Las tres tomas de la portada. `src` es el bucle corto y `full` la versión
-   larga, que se abre en el visor. Los videos van solo acá: más abajo, fotos. */
+   larga, que se abre en el visor. Los videos van solo acá: más abajo, fotos.
+   "Perforado" no es una grabación: es la foto torneria.png con el plato y el buje animados. */
 const tomas = await Promise.all(
   [
     {
@@ -34,8 +35,8 @@ const tomas = await Promise.all(
       src: '/images/torno-hero-perforado.mp4',
       full: '/images/torno-video-perforado.mp4',
       poster: posterPerforado,
-      label: 'Broca entrando en un eje de acero bajo un chorro de refrigerante',
-      desc: 'El tornero dirige el refrigerante justo donde entra la broca, para que no se recaliente.',
+      label: 'Plato del torno girando con un buje de acero perforado al centro',
+      desc: 'El agujero se abre con la pieza tomada en el plato, para que quede centrado.',
     },
     {
       name: 'Chaveteros',
