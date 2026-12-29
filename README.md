@@ -63,5 +63,5 @@ el navy `#1e293b`, ambos tomados del logo de Easycarp).
 
 - Confirmar el dominio en `src/data/site.ts` (`site.url`) y en `astro.config.mjs`
   (`site`). Hoy apuntan a `https://www.reyso.cl`.
-- Rellenar dirección y horario en `src/data/site.ts`.
+- Rellenar el horario en `src/data/site.ts`, si se quiere mostrar.
 - Revisar que `/sitemap.xml` y `/robots.txt` respondan en el build.
