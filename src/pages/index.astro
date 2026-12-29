@@ -75,7 +75,7 @@ const pasos = [
   {
     n: '03',
     title: 'Fabricamos e instalamos',
-    text: 'Trabajamos en nuestro taller de Peñalolén: nos traes el equipo y te lo entregamos listo.',
+    text: 'Trabajamos en nuestro taller: nos traes el equipo y te lo entregamos listo.',
   },
 ];
 ---
@@ -142,12 +142,7 @@ const pasos = [
             class="flex flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-ink-400"
           >
             {
-              [
-                'Cotización sin costo',
-                'Instalación incluida',
-                'Trabajos a medida',
-                'Taller en Peñalolén',
-              ].map((item) => (
+              ['Cotización sin costo', 'Instalación incluida', 'Trabajos a medida'].map((item) => (
                 <li class="flex items-center gap-2">
                   <Icon name="check" class="size-4 text-brand-400" stroke={2.5} />
                   {item}

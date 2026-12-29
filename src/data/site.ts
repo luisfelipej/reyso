@@ -13,7 +13,7 @@ export const site = {
   url: 'https://www.reyso.cl',
   tagline: 'Encarpe Easycarp y tornería para camiones',
   description:
-    'Reyso fabrica e instala el sistema de encarpe manual Easycarp para tolvas y bateas, y fabrica en torno las piezas a medida que el equipo necesita. Taller en Peñalolén, Santiago.',
+    'Reyso fabrica e instala el sistema de encarpe manual Easycarp para tolvas y bateas, y fabrica en torno las piezas a medida que el equipo necesita.',
   locale: 'es_CL',
 } as const;
 
@@ -23,19 +23,18 @@ export const contact = {
   phonePretty: '+56 9 9909 7058',
   email: 'reyso.lajc@gmail.com',
 
-  addressStreet: 'Quebrada de Umallani 946',
-  addressCity: 'Peñalolén',
-  addressRegion: 'Región Metropolitana',
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Quebrada+de+Umallani+946%2C+Pe%C3%B1alol%C3%A9n%2C+Santiago',
-
   /**
    * Campos opcionales. Si quedan vacíos, esos bloques no se muestran en
    * ninguna parte del sitio. Al rellenarlos aparecen solos en el footer,
    * en la página de contacto y en los datos estructurados de Google.
    *
-   * `hours` queda vacío a propósito: los horarios son conversables.
+   * La dirección queda vacía a propósito: no se publica en el sitio.
+   * `hours` también: los horarios son conversables.
    */
+  addressStreet: '',
+  addressCity: '',
+  addressRegion: '',
+  mapsUrl: '',
   hours: '', // ej: 'Lunes a viernes 9:00 – 18:30'
   /**
    * WhatsApp y correo para las consultas de páginas web. El WhatsApp va en el
